@@ -1,0 +1,124 @@
+/* ===== 心愿单页 ===== */
+
+.page-root {
+  padding-bottom: 24rpx;
+}
+
+/* 非 tab 页，底部不用给导航让位 */
+.footer-space {
+  height: 32rpx;
+}
+
+.subline {
+  padding: 16rpx 32rpx 24rpx;
+  font-size: 24rpx;
+  color: var(--ink-3);
+}
+
+/* —— 输入区 —— */
+.wish-input {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin: 0 32rpx;
+  padding: 12rpx 12rpx 12rpx 24rpx;
+  background: var(--surface);
+  border: 1rpx solid var(--hairline);
+  border-radius: var(--r-md);
+}
+.wi-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 28rpx;
+  color: var(--ink);
+  height: 56rpx;
+  line-height: 56rpx;
+}
+.wi-btn {
+  flex-shrink: 0;
+  height: 64rpx;
+  padding: 0 28rpx;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 120ms var(--ease);
+}
+.wi-btn:active {
+  background: var(--accent-press);
+}
+
+/* —— 心愿条目 —— */
+.list {
+  margin: 0 32rpx;
+  background: var(--surface);
+  border: 1rpx solid var(--hairline);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.wish {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid var(--hairline);
+}
+.wish:last-child {
+  border-bottom: none;
+}
+
+.wish-main {
+  flex: 1;
+  min-width: 0;
+}
+.wish-content {
+  font-size: 28rpx;
+  color: var(--ink);
+  line-height: 1.45;
+  word-break: break-all;
+}
+.wish-content.done {
+  color: var(--ink-3);
+  text-decoration: line-through;
+}
+
+.wish-meta {
+  margin-top: 8rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  font-size: 22rpx;
+}
+.wish-time {
+  color: var(--ink-3);
+}
+.wish-status.wait {
+  color: var(--warn);
+}
+.wish-status.ok {
+  color: var(--ok);
+}
+
+/* 右侧操作 */
+.wish-ops {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+.wish-del {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: var(--ink-3);
+}
+.wish-del:active {
+  color: var(--ink);
+}

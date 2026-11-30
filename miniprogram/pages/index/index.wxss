@@ -1,0 +1,256 @@
+/* ===== 菜单页 ===== */
+
+/* 给底部结算条留出空位 */
+.page-root {
+  padding-bottom: 300rpx;
+}
+
+/* 分类文字条 */
+.cats {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 32rpx;
+  white-space: nowrap;
+  margin-bottom: 8rpx;
+}
+/* 内层 flex 轨道：scroll-view 本身不参与 flex，滚动更稳 */
+.cats-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 36rpx;
+  padding-right: 32rpx;
+}
+.cat {
+  position: relative;
+  flex-shrink: 0;
+  padding: 12rpx 0 16rpx;
+  font-size: 28rpx;
+  color: var(--ink-2);
+  transition: color 120ms var(--ease);
+}
+.cat.on {
+  color: var(--ink);
+  font-weight: 500;
+}
+.cat.on::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2rpx;
+  background: var(--accent);
+}
+
+/* 菜单列表 */
+.list {
+  margin: 16rpx 32rpx 0;
+  background: var(--surface);
+  border: 1rpx solid var(--hairline);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.dish {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  border-bottom: 1rpx solid var(--hairline);
+  transition: background-color 120ms var(--ease);
+}
+.dish:last-child {
+  border-bottom: none;
+}
+.dish:active {
+  background: var(--surface-2);
+}
+
+/* 菜品图：列表最左边那一块，98rpx 见方，圆角比卡片小一档 */
+.dish-thumb {
+  width: 98rpx;
+  height: 98rpx;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1rpx solid var(--hairline);
+  box-sizing: border-box;
+}
+/* 还没传图时的空位：一块安静纸色，不塞图标也不塞占位字 */
+.dish-thumb-ph {
+  position: relative;
+  overflow: hidden;
+}
+.dish-thumb-ph::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28rpx;
+  height: 28rpx;
+  margin: -14rpx 0 0 -14rpx;
+  border-radius: 50%;
+  border: 1rpx solid var(--hairline-strong);
+}
+
+.dish-body {
+  flex: 1;
+  min-width: 0;
+}
+.dish-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.dish-desc {
+  margin-top: 4rpx;
+  font-size: 24rpx;
+  color: var(--ink-2);
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dish-tail {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+.dish-price {
+  font-size: 28rpx;
+  color: var(--ink);
+  min-width: 72rpx;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* 加号：方角 + 发丝线，不做圆形玻璃球 */
+.add {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: var(--r-sm);
+  border: 1rpx solid var(--hairline-strong);
+  color: var(--ink);
+  font-size: 32rpx;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 120ms var(--ease);
+}
+.add:active {
+  background: var(--surface-2);
+}
+
+/* 列表进入：只做一次很轻的淡入 */
+.list.enter .dish {
+  animation: dish-in 180ms var(--ease) both;
+}
+@keyframes dish-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===== 底部结算条 ===== */
+.bar {
+  position: fixed;
+  left: 32rpx;
+  right: 32rpx;
+  bottom: calc(120rpx + env(safe-area-inset-bottom));
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 16rpx 16rpx 16rpx 24rpx;
+  background: var(--surface);
+  border: 1rpx solid var(--hairline);
+  border-radius: var(--r-md);
+  box-shadow: 0 8rpx 24rpx rgba(28, 25, 23, 0.08);
+}
+.bar-info {
+  min-width: 0;
+}
+.bar-count {
+  font-size: 22rpx;
+  color: var(--ink-2);
+  line-height: 1.3;
+}
+.bar-total {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.bar-btn {
+  flex-shrink: 0;
+  height: 80rpx;
+  padding: 0 40rpx;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 120ms var(--ease);
+}
+.bar-btn:active {
+  background: var(--accent-press);
+}
+
+/* ===== 支付抽屉 ===== */
+.mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(28, 25, 23, 0.32);
+  z-index: 900;
+  display: flex;
+  align-items: flex-end;
+}
+.sheet {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--paper);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  padding: 12rpx 32rpx calc(32rpx + env(safe-area-inset-bottom));
+  max-height: 86vh;
+  overflow-y: auto;
+  animation: sheet-rise 200ms var(--ease);
+}
+@keyframes sheet-rise {
+  from { opacity: 0; transform: translateY(24rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.grab {
+  width: 64rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: var(--hairline-strong);
+  margin: 8rpx auto 24rpx;
+}
+.sheet-t {
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-bottom: 24rpx;
+}
+.sheet-card {
+  margin: 0 0 24rpx;
+  padding: 24rpx;
+}
+.sheet-label {
+  font-size: 24rpx;
+  color: var(--ink-3);
+  margin-bottom: 8rpx;
+}
+.sheet .field {
+  margin-bottom: 24rpx;
+}

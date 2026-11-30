@@ -1,0 +1,75 @@
+/* ============================================================
+   底部导航：一条纸色栏 + 顶边发丝线
+   选中态只靠颜色区分，不做滑动胶囊、不做烟雾
+   ============================================================ */
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-start;
+  height: calc(100rpx + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border-top: 1rpx solid rgba(28, 25, 23, 0.10);
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  height: 100rpx;
+}
+
+.ico {
+  width: 40rpx;
+  height: 40rpx;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.lbl {
+  font-size: 20rpx;
+  color: #8A837A;
+  transition: color 120ms ease;
+}
+
+.tab.on .lbl {
+  color: #9A3B26;
+}
+
+/* ============================================================
+   图标：线性 1.5 描边，默认 #8A837A，选中 #9A3B26
+   ============================================================ */
+
+/* 菜单 - 四宫格 */
+.ico-menu {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A837A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1.5'/%3E%3C/svg%3E");
+}
+.tab.on .ico-menu {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A3B26' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1.5'/%3E%3C/svg%3E");
+}
+
+/* 心情 - 爱心 */
+.ico-mood {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A837A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.5C12 20.5 4 14.2 4 8.6C4 5.7 6.4 3.7 8.9 3.7C10.4 3.7 11.4 4.6 12 5.6C12.6 4.6 13.6 3.7 15.1 3.7C17.6 3.7 20 5.7 20 8.6C20 14.2 12 20.5 12 20.5Z'/%3E%3C/svg%3E");
+}
+.tab.on .ico-mood {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A3B26' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.5C12 20.5 4 14.2 4 8.6C4 5.7 6.4 3.7 8.9 3.7C10.4 3.7 11.4 4.6 12 5.6C12.6 4.6 13.6 3.7 15.1 3.7C17.6 3.7 20 5.7 20 8.6C20 14.2 12 20.5 12 20.5Z'/%3E%3C/svg%3E");
+}
+
+/* 陪伴 - 双人 */
+.ico-companion {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A837A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5'/%3E%3Cpath d='M16.5 5.2a3.2 3.2 0 0 1 0 6'/%3E%3Cpath d='M18 14.8c2.1.5 3.5 2.2 3.5 5.2'/%3E%3C/svg%3E");
+}
+.tab.on .ico-companion {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A3B26' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5'/%3E%3Cpath d='M16.5 5.2a3.2 3.2 0 0 1 0 6'/%3E%3Cpath d='M18 14.8c2.1.5 3.5 2.2 3.5 5.2'/%3E%3C/svg%3E");
+}

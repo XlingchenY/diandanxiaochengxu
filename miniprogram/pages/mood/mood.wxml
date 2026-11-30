@@ -1,0 +1,83 @@
+<view class="page-root">
+  <!-- 顶部栏 -->
+  <view class="hdr" style="padding-top:{{statusBarHeight}}px;">
+    <view class="hdr-inner">
+      <view class="hdr-title">灵辰</view>
+    </view>
+  </view>
+
+  <!-- 标题 -->
+  <view class="pt">
+    <view class="pt-t">今天怎么样</view>
+    <view class="pt-s">点一下，记下此刻</view>
+  </view>
+
+  <!-- 情绪：六个词，不要表情图 -->
+  <view class="sec">
+    <text class="sec-t">记一笔</text>
+  </view>
+  <view class="mood-grid">
+    <view
+      wx:for="{{moods}}"
+      wx:key="label"
+      class="mood"
+      hover-class="mood-pressed"
+      hover-stay-time="80"
+      data-emoji="{{item.emoji}}"
+      data-label="{{item.label}}"
+      bindtap="tapMood"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 本周小结：一条真正能读的心情条 -->
+  <block wx:if="{{summary}}">
+    <view class="sec">
+      <text class="sec-t">这周</text>
+      <text class="sec-n">{{summary.count}} 次</text>
+    </view>
+
+    <view class="card card-pad sum">
+      <view class="sum-line">{{summary.text}}</view>
+      <view class="sum-note" wx:if="{{summary.note}}">{{summary.note}}</view>
+      <view class="sum-bar">
+        <view
+          wx:for="{{summary.bars}}"
+          wx:key="label"
+          class="sum-seg"
+          style="flex-grow:{{item.count}};background:{{item.color}}"
+        ></view>
+      </view>
+      <view class="sum-legend">
+        <view wx:for="{{summary.bars}}" wx:key="label" class="lg">
+          <view class="lg-dot" style="background:{{item.color}}"></view>
+          <text class="lg-t">{{item.label}}</text>
+          <text class="lg-n num">{{item.count}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 最近记录 -->
+  <block wx:if="{{list.length}}">
+    <view class="sec">
+      <text class="sec-t">最近记录</text>
+      <text class="sec-n">{{list.length}}</text>
+    </view>
+
+    <view class="list">
+      <view wx:for="{{list}}" wx:key="index" class="mi">
+        <view class="mi-label">{{item.label}}</view>
+        <view class="mi-time num">{{item.time}}</view>
+        <view class="mi-day">{{item.dayTag}}</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <view wx:else class="empty">
+    <view class="empty-t">还没记录过</view>
+    <view class="empty-s">点上面的词，记下此刻</view>
+  </view>
+
+  <view class="footer-space"></view>
+</view>

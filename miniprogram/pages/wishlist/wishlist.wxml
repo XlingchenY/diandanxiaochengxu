@@ -1,0 +1,67 @@
+<view class="page-root">
+  <!-- 顶部栏 -->
+  <view class="hdr" style="padding-top:{{statusBarHeight}}px;">
+    <view class="hdr-inner">
+      <view class="hdr-left">
+        <view wx:if="{{showBack}}" class="hdr-back" bindtap="goBack">‹</view>
+        <view class="hdr-title">心愿单</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="subline">{{isAdmin ? '你是管家，能帮 TA 实现' : '写下想要的'}}</view>
+
+  <!-- 输入区 -->
+  <view class="wish-input">
+    <input
+      class="wi-input"
+      placeholder="想吃什么、想要什么"
+      placeholder-class="field-ph"
+      value="{{input}}"
+      bindinput="onInput"
+      maxlength="40"
+      confirm-type="done"
+      bindconfirm="add"
+    />
+    <view class="wi-btn" bindtap="add">记下</view>
+  </view>
+
+  <!-- 心愿列表 -->
+  <block wx:if="{{list.length}}">
+    <view class="sec">
+      <text class="sec-t">心愿</text>
+      <text class="sec-n">{{list.length}}</text>
+    </view>
+
+    <view class="list">
+      <view wx:for="{{list}}" wx:key="_id" class="wish">
+        <view class="wish-main">
+          <view class="wish-content {{item.granted ? 'done' : ''}}">{{item.content}}</view>
+          <view class="wish-meta">
+            <text class="wish-time num">{{item.timeText}}</text>
+            <text class="wish-status {{item.granted ? 'ok' : 'wait'}}">{{item.granted ? '已实现' : '等着呢'}}</text>
+          </view>
+        </view>
+        <view class="wish-ops">
+          <view
+            wx:if="{{isAdmin && !item.granted}}"
+            class="btn-s solid"
+            data-id="{{item._id}}"
+            bindtap="grant"
+          >实现</view>
+          <view class="wish-del" data-id="{{item._id}}" bindtap="remove">✕</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && !list.length}}" class="empty">
+    <view class="empty-t">还没有许过愿</view>
+    <view class="empty-s">把想要的写下来，等 TA 来实现</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中</view>
+
+  <view class="footer-space"></view>
+</view>

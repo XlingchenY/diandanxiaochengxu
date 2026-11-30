@@ -1,0 +1,112 @@
+<view class="page-root">
+  <!-- 顶部栏：常驻，纸色底，一条发丝线 -->
+  <view class="hdr" style="padding-top:{{statusBarHeight}}px;">
+    <view class="hdr-inner" style="padding-right:{{hdrRight}}px;">
+      <view class="hdr-title">灵辰</view>
+      <view class="hdr-links">
+        <view class="hlink" bindtap="goWishlist">心愿单</view>
+        <view class="hlink" bindtap="goOrders">
+          订单<text wx:if="{{cartCount > 0}}" class="hlink-n" wx:for="{{uiBadge}}" wx:key="*this">{{item}}</text>
+        </view>
+        <view wx:if="{{isAdmin}}" class="hlink" bindtap="goAdmin">管家</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 标题 -->
+  <view class="pt">
+    <view class="pt-t">今晚吃什么</view>
+    <view class="pt-s" wx:for="{{uiSub}}" wx:key="*this">{{item}}</view>
+  </view>
+
+  <!-- 分类：纯文字，选中一条灶红下划线 -->
+  <scroll-view class="cats" scroll-x show-scrollbar="{{false}}">
+    <view class="cats-track">
+      <view
+        wx:for="{{categories}}"
+        wx:key="*this"
+        class="cat {{item === activeCat ? 'on' : ''}}"
+        data-cat="{{item}}"
+        bindtap="onCat"
+      >{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 空分类兜底 / 菜单列表：序号 + 菜名 + 价格，像一张打印出来的菜单 -->
+  <view wx:if="{{filtered.length === 0}}" class="empty">
+    <view class="empty-t">这个分类还没有东西</view>
+    <view class="empty-s">去其他分类看看</view>
+  </view>
+  <view wx:if="{{filtered.length > 0}}" class="list {{listAnim}}">
+    <view
+      wx:for="{{filtered}}"
+      wx:key="_id"
+      wx:for-index="idx"
+      class="dish"
+      data-dish="{{item}}"
+      data-idx="{{idx}}"
+      bindtap="addToCart"
+    >
+      <image
+        wx:if="{{item.image}}"
+        class="dish-thumb"
+        src="{{item.image}}"
+        mode="aspectFill"
+        lazy-load
+        data-idx="{{idx}}"
+        binderror="onThumbError"
+      ></image>
+      <view wx:else class="dish-thumb dish-thumb-ph"></view>
+      <view class="dish-body">
+        <view class="dish-name">{{item.name}}</view>
+        <view class="dish-desc">{{item.desc}}</view>
+      </view>
+      <view class="dish-tail">
+        <view class="dish-price num">¥{{item.price}}{{item.unit ? '/' + item.unit : ''}}</view>
+        <view class="add" catchtap="addToCart" data-dish="{{item}}" data-idx="{{idx}}">＋</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部结算条 -->
+  <view wx:if="{{cartCount > 0}}" class="bar" bindtap="openPay">
+    <view class="bar-info">
+      <view class="bar-count" wx:for="{{uiCartLine}}" wx:key="*this">{{item}}</view>
+      <view class="bar-total num" wx:for="{{uiTotalLine}}" wx:key="*this">{{item}}</view>
+    </view>
+    <view class="bar-btn">去下单</view>
+  </view>
+
+  <!-- 支付抽屉 -->
+  <view wx:if="{{payShow}}" class="mask" bindtap="closePay" catchtouchmove="noop">
+    <view class="sheet" catchtap="noop">
+      <view class="grab"></view>
+      <view class="sheet-t">确认订单</view>
+
+      <view class="card sheet-card">
+        <view wx:for="{{payList}}" wx:key="dishId" class="line">
+          <view>{{item.name}} ×{{item.count}}</view>
+          <view class="num">¥{{item.sum}}</view>
+        </view>
+        <view class="divider" style="margin:16rpx 0;"></view>
+        <view class="line">
+          <view>合计</view>
+          <view class="line-price big" wx:for="{{uiSheetTotal}}" wx:key="*this">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="sheet-label">附言</view>
+      <textarea
+        class="field"
+        value="{{remark}}"
+        maxlength="60"
+        placeholder="少放辣、多加点香菜"
+        placeholder-class="field-ph"
+        bindinput="onRemark"
+      ></textarea>
+
+      <view class="btn {{submitting ? 'disabled' : ''}}" bindtap="confirmPay">确认支付</view>
+    </view>
+  </view>
+
+</view>

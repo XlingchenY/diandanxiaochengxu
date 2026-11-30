@@ -1,0 +1,56 @@
+<view class="page-root">
+  <!-- 顶部栏 -->
+  <view class="hdr" style="padding-top:{{statusBarHeight}}px;">
+    <view class="hdr-inner">
+      <view class="hdr-title">灵辰</view>
+    </view>
+  </view>
+
+  <!-- 标题 -->
+  <view class="pt">
+    <view class="pt-t">陪你一会儿</view>
+    <view class="pt-s">点一下，告诉 TA 你在</view>
+  </view>
+
+  <!-- 想你了：整块主操作 -->
+  <view class="miss {{pressing ? 'pressed' : ''}}" hover-class="miss-pressed" hover-stay-time="80" bindtap="tapMiss">
+    <view class="miss-t">想你了</view>
+    <view class="miss-s">记一次，TA 打开就能看到</view>
+  </view>
+
+  <!-- 早安 / 晚安 -->
+  <view class="half-row">
+    <view class="half" hover-class="half-pressed" hover-stay-time="80" bindtap="tapMorning">
+      <view class="half-t">早安</view>
+      <view class="half-s">今天的第一次</view>
+    </view>
+    <view class="half" hover-class="half-pressed" hover-stay-time="80" bindtap="tapNight">
+      <view class="half-t">晚安</view>
+      <view class="half-s">睡前的一句</view>
+    </view>
+  </view>
+
+  <!-- 互动记录 -->
+  <block wx:if="{{list.length}}">
+    <view class="sec">
+      <text class="sec-t">最近互动</text>
+      <text class="sec-n">{{list.length}}</text>
+    </view>
+
+    <view class="list">
+      <view wx:for="{{list}}" wx:key="index" class="mi">
+        <view class="mi-label">{{item.label}}</view>
+        <view class="mi-time num">{{item.time}}</view>
+        <view class="mi-day">{{item.dayTag}}</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <view wx:else class="empty">
+    <view class="empty-t">还没点过</view>
+    <view class="empty-s">点上面的「想你了」，TA 会看到</view>
+  </view>
+
+  <view class="footer-space"></view>
+</view>

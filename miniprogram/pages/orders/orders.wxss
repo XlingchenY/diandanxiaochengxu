@@ -1,0 +1,173 @@
+/* ===== 订单页 ===== */
+
+.page-root {
+  padding-bottom: 24rpx;
+}
+
+/* 非 tab 页，底部不用给导航让位 */
+.footer-space {
+  height: 32rpx;
+}
+
+/* 顶部栏下面的说明行 */
+.subline {
+  padding: 16rpx 32rpx 24rpx;
+  font-size: 24rpx;
+  color: var(--ink-3);
+}
+
+/* 卡片内的小标题行 */
+.block-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 16rpx;
+}
+.block-t {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--ink);
+}
+.block-n {
+  font-size: 24rpx;
+  color: var(--ink-3);
+}
+
+/* —— 今晚这单 —— */
+.oi {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--hairline);
+}
+.oi:last-of-type {
+  border-bottom: none;
+}
+.oi-body {
+  flex: 1;
+  min-width: 0;
+}
+.oi-name {
+  font-size: 28rpx;
+  color: var(--ink);
+}
+.oi-price {
+  margin-top: 4rpx;
+  font-size: 24rpx;
+  color: var(--ink-3);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex-shrink: 0;
+}
+.step {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: var(--r-sm);
+  border: 1rpx solid var(--hairline-strong);
+  color: var(--ink);
+  font-size: 28rpx;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 120ms var(--ease);
+}
+.step:active {
+  background: var(--surface-2);
+}
+.step.solid {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+.step.solid:active {
+  background: var(--accent-press);
+}
+.step-n {
+  min-width: 40rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: var(--ink);
+}
+
+.mt-16 {
+  margin-top: 16rpx;
+}
+
+/* —— 历史订单 —— */
+.list {
+  margin: 0 32rpx;
+  background: var(--surface);
+  border: 1rpx solid var(--hairline);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.ord {
+  padding: 24rpx;
+  border-bottom: 1rpx solid var(--hairline);
+}
+.ord:last-child {
+  border-bottom: none;
+}
+
+.ord-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ord-no {
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+.st {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 22rpx;
+}
+.dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ord-items {
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.ord-remark {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: var(--ink-2);
+}
+
+.ord-foot {
+  margin-top: 16rpx;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.ord-time {
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+.ord-total {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ord-actions {
+  margin-top: 16rpx;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12rpx;
+}

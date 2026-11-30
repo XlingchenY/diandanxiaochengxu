@@ -1,0 +1,95 @@
+/* ===== 管家面板 ===== */
+
+.page-root {
+  padding-bottom: 24rpx;
+}
+
+/* 非 tab 页，底部不用给导航让位 */
+.footer-space {
+  height: 32rpx;
+}
+
+.subline {
+  padding: 16rpx 32rpx 8rpx;
+  font-size: 24rpx;
+  color: var(--ink-3);
+}
+
+/* 订单列表 */
+.list {
+  margin: 0 32rpx;
+  background: var(--surface);
+  border: 1rpx solid var(--hairline);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.ord {
+  padding: 24rpx;
+  border-bottom: 1rpx solid var(--hairline);
+}
+.ord:last-child {
+  border-bottom: none;
+}
+
+.ord-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ord-no {
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+.st {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 22rpx;
+}
+.dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ord-items {
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.ord-remark {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: var(--ink-2);
+}
+
+.ord-foot {
+  margin-top: 16rpx;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.ord-time {
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+.ord-total {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ord-actions {
+  margin-top: 16rpx;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 无权限页返回 */
+.back-btn {
+  width: 260rpx;
+  margin: 32rpx auto 0;
+}

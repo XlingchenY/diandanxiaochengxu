@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灵辰 点菜单 · 设计稿</title>
+<style>
+  :root {
+    --paper: #FAF8F4;
+    --surface: #FFFFFF;
+    --surface-2: #F4F0E9;
+    --ink: #1C1917;
+    --ink-2: #57534E;
+    --ink-3: #8A837A;
+    --hairline: rgba(28, 25, 23, 0.10);
+    --hairline-strong: rgba(28, 25, 23, 0.20);
+    --accent: #9A3B26;
+    --accent-press: #7E2F1E;
+    --accent-ink: #8A3423;
+    --ok: #3F6B4A;
+    --warn: #8A6220;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #EFEBE4;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    padding: 56px 40px 80px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .doc-head { max-width: 760px; margin: 0 auto 48px; }
+  .doc-head h1 { font-size: 26px; font-weight: 500; letter-spacing: -0.3px; }
+  .doc-head p { margin-top: 10px; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+  .doc-head dl { margin-top: 24px; display: grid; grid-template-columns: 96px 1fr; gap: 8px 16px; font-size: 13px; }
+  .doc-head dt { color: var(--ink-3); }
+  .doc-head dd { color: var(--ink-2); }
+  .doc-head code { font-family: var(--mono); font-size: 12px; color: var(--accent-ink); }
+
+  .sheet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 32px;
+    justify-content: center;
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+
+  .frame { width: 375px; }
+  .frame-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    margin-bottom: 10px;
+  }
+
+  .phone {
+    position: relative;
+    width: 375px;
+    height: 860px;
+    background: var(--paper);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ===== 顶部栏 ===== */
+  .hdr {
+    flex-shrink: 0;
+    padding-top: 44px;
+    background: var(--paper);
+  }
+  .hdr-inner { position: relative; }
+  .hdr-inner.with-capsule { padding-right: 102px; }
+  .capsule {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    width: 78px; height: 28px; border-radius: 14px;
+    border: 1px solid var(--hairline); background: #fff;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+  }
+  .capsule i { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-3); }
+  .capsule .cap-line { width: 1px; height: 12px; background: var(--hairline); margin: 0 6px; }
+  .capsule .cap-ring { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--ink-3); box-sizing: border-box; }
+
+  .hdr-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 44px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .hdr-left { display: flex; align-items: center; gap: 4px; }
+  .hdr-title { font-size: 15px; font-weight: 500; letter-spacing: 0.25px; }
+  .hdr-back {
+    width: 28px; height: 28px; margin-left: -8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; line-height: 1;
+  }
+  .hdr-links { display: flex; align-items: center; gap: 12px; }
+  .hlink { font-size: 13px; color: var(--ink-2); }
+  .hlink-n { margin-left: 2px; color: var(--accent-ink); }
+
+  .body { flex: 1; overflow: hidden; }
+
+  /* ===== 标题块 ===== */
+  .pt { padding: 20px 16px 12px; }
+  .pt-t { font-size: 26px; font-weight: 500; line-height: 1.2; letter-spacing: -0.25px; }
+  .pt-s { margin-top: 4px; font-size: 13px; color: var(--ink-2); }
+
+  .subline { padding: 8px 16px 12px; font-size: 12px; color: var(--ink-3); }
+
+  /* ===== 段落标题 ===== */
+  .sec { display: flex; align-items: baseline; justify-content: space-between; padding: 0 16px; margin: 20px 0 6px; }
+  .sec-t { font-size: 12px; font-weight: 500; color: var(--ink-3); }
+  .sec-n { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+  /* ===== 分类 ===== */
+  .cats { display: flex; gap: 16px; padding: 0 16px; }
+  .cat { position: relative; padding: 6px 0 8px; font-size: 14px; color: var(--ink-2); }
+  .cat.on { color: var(--ink); font-weight: 500; }
+  .cat.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--accent); }
+
+  /* ===== 列表 ===== */
+  .list {
+    margin: 8px 16px 0;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .dish { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--hairline); }
+  .dish:last-child { border-bottom: none; }
+  .dish-thumb {
+    width: 43px; height: 43px; flex-shrink: 0; margin-right: 10px; position: relative;
+    border-radius: 4px; background: var(--surface-2); border: 1px solid var(--hairline); box-sizing: border-box;
+  }
+  .dish-thumb::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+    border-radius: 50%; border: 1px solid var(--hairline-strong);
+  }
+  .dish-body { flex: 1; min-width: 0; }
+  .dish-name { font-size: 15px; font-weight: 500; line-height: 1.35; }
+  .dish-desc { margin-top: 2px; font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dish-tail { display: flex; align-items: center; gap: 10px; margin-left: 8px; }
+  .dish-price { font-size: 14px; font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
+  .add {
+    width: 28px; height: 28px; border-radius: 4px;
+    border: 1px solid var(--hairline-strong);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; line-height: 1;
+  }
+
+  /* ===== 结算条 ===== */
+  .bar {
+    position: absolute; left: 16px; right: 16px; bottom: 72px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 8px 8px 12px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(28, 25, 23, 0.08);
+  }
+  .bar-count { font-size: 11px; color: var(--ink-2); line-height: 1.3; }
+  .bar-total { font-size: 18px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .bar-btn {
+    height: 40px; padding: 0 20px; border-radius: 4px;
+    background: var(--accent); color: #fff; font-size: 14px; font-weight: 500;
+    display: flex; align-items: center;
+  }
+
+  /* ===== tab bar ===== */
+  .tabbar {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 56px; display: flex; align-items: center;
+    background: var(--surface);
+    border-top: 1px solid var(--hairline);
+  }
+  .tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .tab svg { width: 20px; height: 20px; }
+  .tab span { font-size: 10px; color: var(--ink-3); }
+  .tab.on span { color: var(--accent); }
+
+  /* ===== 通用文字/行 ===== */
+  .line { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; font-size: 14px; }
+  .divider { height: 1px; background: var(--hairline); margin: 8px 0; }
+  .card { margin: 0 16px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 8px; padding: 12px; }
+  .field {
+    margin-top: 8px; background: var(--surface-2); border: 1px solid var(--hairline);
+    border-radius: 4px; padding: 10px 12px; font-size: 14px; color: var(--ink-3);
+  }
+  .btn {
+    margin-top: 8px; height: 44px; border-radius: 4px; background: var(--accent); color: #fff;
+    font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center;
+  }
+  .btn-s {
+    height: 30px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--hairline-strong);
+    font-size: 12px; display: inline-flex; align-items: center;
+  }
+  .btn-s.solid { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ===== 订单页 ===== */
+  .oi { display: flex; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--hairline); }
+  .oi:last-of-type { border-bottom: none; }
+  .oi-body { flex: 1; }
+  .oi-name { font-size: 14px; }
+  .oi-price { margin-top: 2px; font-size: 12px; color: var(--ink-3); }
+  .stepper { display: flex; align-items: center; gap: 8px; }
+  .step { width: 26px; height: 26px; border-radius: 4px; border: 1px solid var(--hairline-strong); display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1; }
+  .step.solid { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .step-n { min-width: 20px; text-align: center; font-size: 14px; }
+
+  .ord { padding: 12px; border-bottom: 1px solid var(--hairline); }
+  .ord:last-child { border-bottom: none; }
+  .ord-top { display: flex; align-items: center; justify-content: space-between; }
+  .ord-no { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .st { display: flex; align-items: center; gap: 4px; font-size: 11px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; display: block; }
+  .ord-items { margin-top: 6px; font-size: 14px; line-height: 1.5; }
+  .ord-remark { margin-top: 4px; font-size: 12px; color: var(--ink-2); }
+  .ord-foot { margin-top: 8px; display: flex; align-items: baseline; justify-content: space-between; }
+  .ord-time { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .ord-total { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .ord-actions { margin-top: 8px; display: flex; justify-content: flex-end; gap: 6px; }
+
+  /* ===== 心愿单 ===== */
+  .wish-input {
+    display: flex; align-items: center; gap: 8px; margin: 0 16px;
+    padding: 6px 6px 6px 12px; background: var(--surface);
+    border: 1px solid var(--hairline); border-radius: 8px;
+  }
+  .wi-input { flex: 1; font-size: 14px; color: var(--ink-3); }
+  .wi-btn { height: 32px; padding: 0 14px; border-radius: 4px; background: var(--accent); color: #fff; font-size: 13px; display: flex; align-items: center; }
+  .wish { display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--hairline); }
+  .wish:last-child { border-bottom: none; }
+  .wish-main { flex: 1; min-width: 0; }
+  .wish-content { font-size: 14px; line-height: 1.45; }
+  .wish-content.done { color: var(--ink-3); text-decoration: line-through; }
+  .wish-meta { margin-top: 4px; display: flex; gap: 8px; font-size: 11px; }
+  .wish-time { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .wish-status.wait { color: var(--warn); }
+  .wish-status.ok { color: var(--ok); }
+  .wish-ops { display: flex; align-items: center; gap: 4px; margin-left: 8px; }
+  .wish-del { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; color: var(--ink-3); font-size: 13px; }
+
+  /* ===== 心情页 ===== */
+  .mood-grid { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px; }
+  .mood {
+    width: calc((100% - 12px) / 3); height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--surface); border: 1px solid var(--hairline);
+    border-radius: 8px; font-size: 14px;
+  }
+  .mood.hit { background: var(--surface-2); }
+  .sum-line { font-size: 14px; line-height: 1.6; }
+  .sum-note { margin-top: 2px; font-size: 12px; color: var(--ink-3); line-height: 1.6; }
+  .sum-bar { display: flex; gap: 2px; height: 6px; margin-top: 10px; border-radius: 3px; overflow: hidden; }
+  .sum-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; }
+  .lg { display: flex; align-items: center; gap: 4px; font-size: 11px; }
+  .lg i { width: 5px; height: 5px; border-radius: 50%; display: block; }
+  .lg b { font-weight: 400; color: var(--ink-2); }
+  .lg em { font-style: normal; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+  .mi { display: flex; align-items: baseline; gap: 8px; padding: 12px; border-bottom: 1px solid var(--hairline); }
+  .mi:last-child { border-bottom: none; }
+  .mi-label { font-size: 14px; flex-shrink: 0; }
+  .mi-time { flex: 1; font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .mi-day { font-size: 11px; color: var(--ink-3); }
+
+  /* ===== 陪伴页 ===== */
+  .miss { margin: 0 16px; padding: 16px; background: var(--accent); border-radius: 8px; }
+  .miss-t { font-size: 20px; font-weight: 500; color: #fff; line-height: 1.2; }
+  .miss-s { margin-top: 4px; font-size: 12px; color: rgba(255,255,255,0.72); }
+  .half-row { display: flex; gap: 6px; margin: 6px 16px 0; }
+  .half { flex: 1; padding: 12px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 8px; }
+  .half-t { font-size: 14px; font-weight: 500; }
+  .half-s { margin-top: 2px; font-size: 11px; color: var(--ink-3); }
+
+  .footnote { max-width: 760px; margin: 56px auto 0; font-size: 12px; line-height: 1.9; color: var(--ink-3); }
+  .footnote b { font-weight: 500; color: var(--ink-2); }
+</style>
+</head>
+<body>
+
+<div class="doc-head">
+  <h1>灵辰 点菜单 · 设计稿</h1>
+  <p>功能一处没动：点菜、结算、附言、订单、催单、心愿单、心情打卡、陪伴互动、管家接单。<br>
+     去掉的是液态玻璃、极光背景、WebGL 烟雾、粉紫光晕、emoji 图标、弹跳与飘散动画，换成纸白底、发丝线和一个灶红。</p>
+  <dl>
+    <dt>底色</dt><dd><code>#FAF8F4</code> 纸白 · 卡片 <code>#FFFFFF</code>、内填 <code>#F4F0E9</code></dd>
+    <dt>文字</dt><dd>三级 <code>#1C1917</code> / <code>#57534E</code> / <code>#8A837A</code></dd>
+    <dt>强调色</dt><dd><code>#9A3B26</code> 灶红，只用在主操作、选中态和最重要的一处数据</dd>
+    <dt>圆角</dt><dd>控件 4px · 卡片 8px · 抽屉 12px，内层永远比外层小</dd>
+    <dt>字号</dt><dd>11 / 12 / 13 / 14 / 15 / 20 / 26px，只有 400 和 500 两个字重</dd>
+  </dl>
+</div>
+
+<div class="sheet">
+
+  <!-- ===== 菜单 ===== -->
+  <div class="frame">
+    <div class="frame-label">01 / 菜单 · 点菜 + 结算</div>
+    <div class="phone">
+      <div class="hdr">
+        <div class="hdr-inner with-capsule">
+          <div class="hdr-title">灵辰</div>
+          <div class="capsule"><i></i><i></i><i></i><span class="cap-line"></span><span class="cap-ring"></span></div>
+          <div class="hdr-links">
+            <div class="hlink">心愿单</div>
+            <div class="hlink">订单<span class="hlink-n">2</span></div>
+            <div class="hlink">管家</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="body">
+        <div class="pt">
+          <div class="pt-t">今晚吃什么</div>
+          <div class="pt-s">晚上好 · 13 道菜</div>
+        </div>
+
+        <div class="cats">
+          <div class="cat on">全部</div>
+          <div class="cat">主食</div>
+          <div class="cat">甜品</div>
+          <div class="cat">饮品</div>
+          <div class="cat">夜宵</div>
+          <div class="cat">服务</div>
+        </div>
+
+        <div class="list">
+          <div class="dish"><div class="dish-thumb"></div><div class="dish-body"><div class="dish-name">火鸡面</div><div class="dish-desc">双倍辣，敢不敢试</div></div><div class="dish-tail"><div class="dish-price">¥3</div><div class="add">＋</div></div></div>
+          <div class="dish"><div class="dish-thumb"></div><div class="dish-body"><div class="dish-name">泡面</div><div class="dish-desc">加个蛋，等三分钟</div></div><div class="dish-tail"><div class="dish-price">¥3</div><div class="add">＋</div></div></div>
+          <div class="dish"><div class="dish-thumb"></div><div class="dish-body"><div class="dish-name">蛋挞</div><div class="dish-desc">两个起，酥皮掉一桌</div></div><div class="dish-tail"><div class="dish-price">¥3</div><div class="add">＋</div></div></div>
+          <div class="dish"><div class="dish-thumb"></div><div class="dish-body"><div class="dish-name">奶茶</div><div class="dish-desc">波霸多多，快乐加倍</div></div><div class="dish-tail"><div class="dish-price">¥3</div><div class="add">＋</div></div></div>
+          <div class="dish"><div class="dish-thumb"></div><div class="dish-body"><div class="dish-name">干脆面</div><div class="dish-desc">捏碎再吃，童年口味</div></div><div class="dish-tail"><div class="dish-price">¥1</div><div class="add">＋</div></div></div>
+          <div class="dish"><div class="dish-thumb"></div><div class="dish-body"><div class="dish-name">鸡翅小零食</div><div class="dish-desc">追剧标配，一包不够</div></div><div class="dish-tail"><div class="dish-price">¥1</div><div class="add">＋</div></div></div>
+          <div class="dish"><div class="dish-thumb"></div><div class="dish-body"><div class="dish-name">碳牛烧烤</div><div class="dish-desc">炭火烧烤，现烤现吃</div></div><div class="dish-tail"><div class="dish-price">¥3</div><div class="add">＋</div></div></div>
+          <div class="dish"><div class="dish-thumb"></div><div class="dish-body"><div class="dish-name">按摩</div><div class="dish-desc">肩颈二十分钟，按完再睡</div></div><div class="dish-tail"><div class="dish-price">¥3/次</div><div class="add">＋</div></div></div>
+        </div>
+
+        <div class="bar">
+          <div>
+            <div class="bar-count">共 2 件</div>
+            <div class="bar-total">¥6</div>
+          </div>
+          <div class="bar-btn">去下单</div>
+        </div>
+      </div>
+
+      <div class="tabbar">
+        <div class="tab on">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#9A3B26" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>菜单</span>
+        </div>
+        <div class="tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8A837A" stroke-width="1.5"><path d="M12 20.5C12 20.5 4 14.2 4 8.6C4 5.7 6.4 3.7 8.9 3.7C10.4 3.7 11.4 4.6 12 5.6C12.6 4.6 13.6 3.7 15.1 3.7C17.6 3.7 20 5.7 20 8.6C20 14.2 12 20.5 12 20.5Z"/></svg>
+          <span>心情</span>
+        </div>
+        <div class="tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8A837A" stroke-width="1.5"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/><path d="M16.5 5.2a3.2 3.2 0 0 1 0 6"/><path d="M18 14.8c2.1.5 3.5 2.2 3.5 5.2"/></svg>
+          <span>陪伴</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 订单 ===== -->
+  <div class="frame">
+    <div class="frame-label">02 / 订单 · 今晚这单 + 历史</div>
+    <div class="phone">
+      <div class="hdr">
+        <div class="hdr-inner">
+          <div class="hdr-left"><div class="hdr-back">‹</div><div class="hdr-title">订单</div></div>
+        </div>
+      </div>
+
+      <div class="body">
+        <div class="subline">已点 2 道，还没下单</div>
+
+        <div class="card">
+          <div class="sec" style="padding:0;margin:0 0 4px"><span class="sec-t">今晚这单</span><span class="sec-n">2 道</span></div>
+          <div class="oi">
+            <div class="oi-body"><div class="oi-name">碳牛烧烤</div><div class="oi-price">¥3</div></div>
+            <div class="stepper"><div class="step">−</div><div class="step-n">1</div><div class="step solid">＋</div></div>
+          </div>
+          <div class="oi">
+            <div class="oi-body"><div class="oi-name">奶茶</div><div class="oi-price">¥3</div></div>
+            <div class="stepper"><div class="step">−</div><div class="step-n">1</div><div class="step solid">＋</div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="line"><span>合计</span><span style="font-size:17px;font-weight:500;font-variant-numeric:tabular-nums">¥6</span></div>
+          <div class="field">少放辣，多加点香菜</div>
+          <div class="btn">去下单</div>
+        </div>
+
+        <div class="sec"><span class="sec-t">历史订单</span><span class="sec-n">3</span></div>
+
+        <div class="list" style="margin-top:0">
+          <div class="ord">
+            <div class="ord-top"><span class="ord-no">单号 D1128-014</span>
+              <span class="st"><i class="dot" style="background:#8A6220"></i><span style="color:#8A6220">待接单</span></span>
+            </div>
+            <div class="ord-items">碳牛烧烤×1、奶茶×1</div>
+            <div class="ord-foot"><span class="ord-time">11月28日 20:14</span><span class="ord-total">¥6</span></div>
+            <div class="ord-actions"><div class="btn-s">取消</div></div>
+          </div>
+          <div class="ord">
+            <div class="ord-top"><span class="ord-no">单号 D1127-009</span>
+              <span class="st"><i class="dot" style="background:#2F5D8C"></i><span style="color:#2F5D8C">制作中</span></span>
+            </div>
+            <div class="ord-items">鸡翅小零食×1、蛋挞×2</div>
+            <div class="ord-remark">多打一勺饭</div>
+            <div class="ord-foot"><span class="ord-time">11月27日 19:02</span><span class="ord-total">¥7</span></div>
+            <div class="ord-actions"><div class="btn-s solid">催单 2</div></div>
+          </div>
+          <div class="ord">
+            <div class="ord-top"><span class="ord-no">单号 D1126-003</span>
+              <span class="st"><i class="dot" style="background:#3F6B4A"></i><span style="color:#3F6B4A">已完成</span></span>
+            </div>
+            <div class="ord-items">火鸡面×1、干脆面×1</div>
+            <div class="ord-foot"><span class="ord-time">11月26日 18:40</span><span class="ord-total">¥4</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 心愿单 ===== -->
+  <div class="frame">
+    <div class="frame-label">03 / 心愿单 · 写下 + 实现</div>
+    <div class="phone">
+      <div class="hdr">
+        <div class="hdr-inner">
+          <div class="hdr-left"><div class="hdr-back">‹</div><div class="hdr-title">心愿单</div></div>
+        </div>
+      </div>
+
+      <div class="body">
+        <div class="subline">你是管家，能帮 TA 实现</div>
+
+        <div class="wish-input">
+          <div class="wi-input">想吃什么、想要什么</div>
+          <div class="wi-btn">记下</div>
+        </div>
+
+        <div class="sec"><span class="sec-t">心愿</span><span class="sec-n">3</span></div>
+
+        <div class="list" style="margin-top:0">
+          <div class="wish">
+            <div class="wish-main">
+              <div class="wish-content">想吃一次街角那家关东煮</div>
+              <div class="wish-meta"><span class="wish-time">11月28日 22:10</span><span class="wish-status wait">等着呢</span></div>
+            </div>
+            <div class="wish-ops"><div class="btn-s solid">实现</div><div class="wish-del">✕</div></div>
+          </div>
+          <div class="wish">
+            <div class="wish-main">
+              <div class="wish-content">周末去看一次海</div>
+              <div class="wish-meta"><span class="wish-time">11月25日 09:32</span><span class="wish-status wait">等着呢</span></div>
+            </div>
+            <div class="wish-ops"><div class="btn-s solid">实现</div><div class="wish-del">✕</div></div>
+          </div>
+          <div class="wish">
+            <div class="wish-main">
+              <div class="wish-content">一杯热的桂花酒酿</div>
+              <div class="wish-meta"><span class="wish-time">11月21日 21:05</span><span class="wish-status ok">已实现</span></div>
+            </div>
+            <div class="wish-ops"><div class="wish-del">✕</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 心情 ===== -->
+  <div class="frame">
+    <div class="frame-label">04 / 心情 · 打卡 + 本周</div>
+    <div class="phone">
+      <div class="hdr">
+        <div class="hdr-inner"><div class="hdr-title">灵辰</div></div>
+      </div>
+
+      <div class="body">
+        <div class="pt">
+          <div class="pt-t">今天怎么样</div>
+          <div class="pt-s">点一下，记下此刻</div>
+        </div>
+
+        <div class="sec" style="margin-top:8px"><span class="sec-t">记一笔</span></div>
+        <div class="mood-grid">
+          <div class="mood">开心</div>
+          <div class="mood hit">平静</div>
+          <div class="mood">想你</div>
+          <div class="mood">难过</div>
+          <div class="mood">生气</div>
+          <div class="mood">疲惫</div>
+        </div>
+
+        <div class="sec"><span class="sec-t">这周</span><span class="sec-n">7 次</span></div>
+        <div class="card">
+          <div class="sum-line">这周记了 7 次，平静出现最多</div>
+          <div class="sum-note">有 2 个晚上是「想你」收尾的</div>
+          <div class="sum-bar">
+            <div style="flex-grow:3;background:#9A3B26"></div>
+            <div style="flex-grow:2;background:#BCB1A0"></div>
+            <div style="flex-grow:1;background:#D2C9BB"></div>
+            <div style="flex-grow:1;background:#E0DAD0"></div>
+          </div>
+          <div class="sum-legend">
+            <div class="lg"><i style="background:#9A3B26"></i><b>平静</b><em>3</em></div>
+            <div class="lg"><i style="background:#BCB1A0"></i><b>想你</b><em>2</em></div>
+            <div class="lg"><i style="background:#D2C9BB"></i><b>开心</b><em>1</em></div>
+            <div class="lg"><i style="background:#E0DAD0"></i><b>疲惫</b><em>1</em></div>
+          </div>
+        </div>
+
+        <div class="sec"><span class="sec-t">最近记录</span><span class="sec-n">4</span></div>
+        <div class="list" style="margin-top:0">
+          <div class="mi"><span class="mi-label">平静</span><span class="mi-time">刚刚</span><span class="mi-day">今天</span></div>
+          <div class="mi"><span class="mi-label">想你</span><span class="mi-time">11月29日 22:41</span><span class="mi-day">今天</span></div>
+          <div class="mi"><span class="mi-label">开心</span><span class="mi-time">11月28日 20:03</span><span class="mi-day">昨天</span></div>
+          <div class="mi"><span class="mi-label">疲惫</span><span class="mi-time">11月27日 23:12</span><span class="mi-day">更早</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 陪伴 ===== -->
+  <div class="frame">
+    <div class="frame-label">05 / 陪伴 · 想你 / 早安 / 晚安</div>
+    <div class="phone">
+      <div class="hdr">
+        <div class="hdr-inner"><div class="hdr-title">灵辰</div></div>
+      </div>
+
+      <div class="body">
+        <div class="pt">
+          <div class="pt-t">陪你一会儿</div>
+          <div class="pt-s">点一下，告诉 TA 你在</div>
+        </div>
+
+        <div class="miss">
+          <div class="miss-t">想你了</div>
+          <div class="miss-s">记一次，TA 打开就能看到</div>
+        </div>
+
+        <div class="half-row">
+          <div class="half"><div class="half-t">早安</div><div class="half-s">今天的第一次</div></div>
+          <div class="half"><div class="half-t">晚安</div><div class="half-s">睡前的一句</div></div>
+        </div>
+
+        <div class="sec"><span class="sec-t">最近互动</span><span class="sec-n">3</span></div>
+        <div class="list" style="margin-top:0">
+          <div class="mi"><span class="mi-label">想你了</span><span class="mi-time">刚刚</span><span class="mi-day">今天</span></div>
+          <div class="mi"><span class="mi-label">晚安</span><span class="mi-time">11月28日 23:40</span><span class="mi-day">昨天</span></div>
+          <div class="mi"><span class="mi-label">早安</span><span class="mi-time">11月28日 07:52</span><span class="mi-day">昨天</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 管家 ===== -->
+  <div class="frame">
+    <div class="frame-label">06 / 管家 · 接单 + 完成</div>
+    <div class="phone">
+      <div class="hdr">
+        <div class="hdr-inner">
+          <div class="hdr-left"><div class="hdr-back">‹</div><div class="hdr-title">管家</div></div>
+        </div>
+      </div>
+
+      <div class="body">
+        <div class="subline">2 单待处理</div>
+
+        <div class="sec" style="margin-top:8px"><span class="sec-t">待处理</span><span class="sec-n">2</span></div>
+
+        <div class="list" style="margin-top:0">
+          <div class="ord">
+            <div class="ord-top"><span class="ord-no">单号 D1129-021</span>
+              <span class="st"><i class="dot" style="background:#8A6220"></i><span style="color:#8A6220">待接单</span></span>
+            </div>
+            <div class="ord-items">碳牛烧烤×1、奶茶×2</div>
+            <div class="ord-remark">少放辣，多加点香菜</div>
+            <div class="ord-foot"><span class="ord-time">11月29日 23:08</span><span class="ord-total">¥9</span></div>
+            <div class="ord-actions"><div class="btn-s solid">接单</div></div>
+          </div>
+          <div class="ord">
+            <div class="ord-top"><span class="ord-no">单号 D1129-020</span>
+              <span class="st"><i class="dot" style="background:#2F5D8C"></i><span style="color:#2F5D8C">制作中</span></span>
+            </div>
+            <div class="ord-items">火鸡面×1、蛋挞×1</div>
+            <div class="ord-foot"><span class="ord-time">11月29日 22:36</span><span class="ord-total">¥6</span></div>
+            <div class="ord-actions"><div class="btn-s solid">完成</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<p class="footnote">
+  <b>没变的部分：</b>菜单与分类、购物车（本地持久化）、结算抽屉与附言、创建订单、订单列表与取消/催单、
+  心愿单增删与「实现」、心情打卡与本地记录、陪伴三次互动、管家的接单与完成、8 个云函数与数据库结构。<br>
+  <b>动过的只有表现层：</b>页面样式与结构（wxss / wxml），以及删掉了 WebGL 烟雾、飞心/飘字粒子、角标弹跳、玻璃胶囊拖动这几处动效对应的 JS。
+</p>
+
+</body>
+</html>

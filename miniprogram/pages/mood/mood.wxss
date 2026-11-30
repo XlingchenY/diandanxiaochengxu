@@ -1,0 +1,116 @@
+/* ===== 心情页 ===== */
+
+.page-root {
+  padding-bottom: 24rpx;
+}
+
+/* 六个词 */
+.mood-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  padding: 0 32rpx;
+  margin-bottom: 8rpx;
+}
+.mood {
+  width: calc((100% - 24rpx) / 3);
+  height: 96rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1rpx solid var(--hairline);
+  border-radius: var(--r-md);
+  font-size: 28rpx;
+  color: var(--ink);
+  transition: background-color 120ms var(--ease);
+}
+.mood-pressed {
+  background: var(--surface-2);
+}
+
+/* 本周小结 */
+.sum {
+  margin: 0 32rpx;
+}
+.sum-line {
+  font-size: 28rpx;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.sum-note {
+  margin-top: 4rpx;
+  font-size: 24rpx;
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+.sum-bar {
+  display: flex;
+  gap: 4rpx;
+  height: 12rpx;
+  margin-top: 20rpx;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+.sum-seg {
+  height: 12rpx;
+}
+.sum-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx 24rpx;
+  margin-top: 16rpx;
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 22rpx;
+}
+.lg-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+}
+.lg-t {
+  color: var(--ink-2);
+}
+.lg-n {
+  color: var(--ink-3);
+}
+
+/* 记录列表 */
+.list {
+  margin: 0 32rpx;
+  background: var(--surface);
+  border: 1rpx solid var(--hairline);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.mi {
+  display: flex;
+  align-items: baseline;
+  gap: 16rpx;
+  padding: 24rpx;
+  border-bottom: 1rpx solid var(--hairline);
+}
+.mi:last-child {
+  border-bottom: none;
+}
+.mi-label {
+  font-size: 28rpx;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.mi-time {
+  flex: 1;
+  min-width: 0;
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+.mi-day {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  color: var(--ink-3);
+}

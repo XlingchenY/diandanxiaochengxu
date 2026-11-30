@@ -1,0 +1,100 @@
+<view class="page-root">
+  <!-- 顶部栏 -->
+  <view class="hdr" style="padding-top:{{statusBarHeight}}px;">
+    <view class="hdr-inner">
+      <view class="hdr-left">
+        <view wx:if="{{showBack}}" class="hdr-back" bindtap="goBack">‹</view>
+        <view class="hdr-title">订单</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="subline">{{subText}}</view>
+
+  <!-- 今晚这单（未提交的购物车） -->
+  <view wx:if="{{cartList.length}}" class="card card-pad">
+    <view class="block-h">
+      <text class="block-t">今晚这单</text>
+      <text class="block-n num">{{cartCount}} 道</text>
+    </view>
+
+    <view wx:for="{{cartList}}" wx:key="dishId" class="oi">
+      <view class="oi-body">
+        <view class="oi-name">{{item.name}}</view>
+        <view class="oi-price num">¥{{item.price}}</view>
+      </view>
+      <view class="stepper">
+        <view class="step" data-id="{{item.dishId}}" bindtap="decCount">−</view>
+        <view class="step-n num">{{item.count}}</view>
+        <view class="step solid" data-id="{{item.dishId}}" bindtap="incCount">＋</view>
+      </view>
+    </view>
+
+    <view class="divider" style="margin:16rpx 0;"></view>
+    <view class="line">
+      <text>合计</text>
+      <text class="line-price big num">¥{{cartTotal}}</text>
+    </view>
+
+    <textarea
+      class="field mt-16"
+      placeholder="附言：少放辣、多加点香菜"
+      placeholder-class="field-ph"
+      maxlength="60"
+      value="{{remark}}"
+      bindinput="onRemark"
+    ></textarea>
+
+    <view class="btn mt-16 {{submitting ? 'disabled' : ''}}" bindtap="submitOrder">去下单</view>
+  </view>
+
+  <!-- 历史订单 -->
+  <block wx:if="{{orders.length}}">
+    <view class="sec">
+      <text class="sec-t">历史订单</text>
+      <text class="sec-n">{{orders.length}}</text>
+    </view>
+
+    <view class="list">
+      <view wx:for="{{orders}}" wx:key="_id" class="ord">
+        <view class="ord-top">
+          <text class="ord-no num">单号 {{item.orderNo}}</text>
+          <view class="st">
+            <view class="dot" style="background:{{item.statusColor}}"></view>
+            <text style="color:{{item.statusColor}}">{{item.statusText}}</text>
+          </view>
+        </view>
+
+        <view class="ord-items">{{item.summary}}</view>
+        <view class="ord-remark" wx:if="{{item.remark}}">{{item.remark}}</view>
+
+        <view class="ord-foot">
+          <text class="ord-time num">{{item.timeText}}</text>
+          <text class="ord-total num">¥{{item.total}}</text>
+        </view>
+
+        <view class="ord-actions" wx:if="{{item.actions.length}}">
+          <view
+            wx:for="{{item.actions}}"
+            wx:for-item="act"
+            wx:key="value"
+            class="btn-s {{act.value === 'cancel' ? '' : 'solid'}}"
+            data-id="{{item._id}}"
+            data-action="{{act.value}}"
+            bindtap="onAction"
+          >{{act.label}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && !cartList.length && !orders.length}}" class="empty">
+    <view class="empty-t">还没有下过单</view>
+    <view class="empty-s">回菜单点几道</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中</view>
+
+  <view class="footer-space"></view>
+</view>

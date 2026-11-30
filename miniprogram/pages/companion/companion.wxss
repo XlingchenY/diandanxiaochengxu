@@ -1,0 +1,94 @@
+/* ===== 陪伴页 ===== */
+
+.page-root {
+  padding-bottom: 24rpx;
+}
+
+/* 想你了：一块实心灶红，页面里唯一的亮面 */
+.miss {
+  margin: 0 32rpx;
+  padding: 32rpx;
+  background: var(--accent);
+  border-radius: var(--r-md);
+  transition: background-color 120ms var(--ease);
+}
+.miss-pressed {
+  background: var(--accent-press);
+}
+.miss.pressed {
+  background: var(--accent-press);
+}
+.miss-t {
+  font-size: 40rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+.miss-s {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* 早安 / 晚安 */
+.half-row {
+  display: flex;
+  gap: 12rpx;
+  margin: 12rpx 32rpx 0;
+}
+.half {
+  flex: 1;
+  padding: 24rpx;
+  background: var(--surface);
+  border: 1rpx solid var(--hairline);
+  border-radius: var(--r-md);
+  transition: background-color 120ms var(--ease);
+}
+.half-pressed {
+  background: var(--surface-2);
+}
+.half-t {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--ink);
+}
+.half-s {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+
+/* 互动记录 */
+.list {
+  margin: 0 32rpx;
+  background: var(--surface);
+  border: 1rpx solid var(--hairline);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.mi {
+  display: flex;
+  align-items: baseline;
+  gap: 16rpx;
+  padding: 24rpx;
+  border-bottom: 1rpx solid var(--hairline);
+}
+.mi:last-child {
+  border-bottom: none;
+}
+.mi-label {
+  font-size: 28rpx;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.mi-time {
+  flex: 1;
+  min-width: 0;
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+.mi-day {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
